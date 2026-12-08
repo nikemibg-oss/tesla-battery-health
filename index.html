@@ -9,9 +9,12 @@
 <meta name="apple-mobile-web-app-title" content="Tesla SOH">
 <meta name="theme-color" content="#111114">
 <link rel="manifest" href="manifest.json">
-<title>Tesla SOH</title>
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Tesla SOH 2.0</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   background:#111114;
@@ -21,9 +24,22 @@ body{
   padding-top:max(20px,env(safe-area-inset-top));
   padding-bottom:max(20px,env(safe-area-inset-bottom));
 }
+
 main{max-width:500px;margin:auto}
-h1{text-align:center;color:#e82127;letter-spacing:5px;margin-bottom:5px}
-h2{text-align:center;font-size:17px;margin-bottom:25px}
+
+h1{
+  text-align:center;
+  color:#e82127;
+  letter-spacing:5px;
+  margin-bottom:5px;
+}
+
+h2{
+  text-align:center;
+  font-size:17px;
+  margin-bottom:25px;
+}
+
 .panel{
   background:#1c1c20;
   border:1px solid #303036;
@@ -31,18 +47,27 @@ h2{text-align:center;font-size:17px;margin-bottom:25px}
   padding:18px;
   margin-bottom:16px;
 }
-label{display:block;color:#b5b5bc;font-size:14px;margin:12px 0 7px}
+
+label{
+  display:block;
+  color:#b5b5bc;
+  font-size:14px;
+  margin:12px 0 7px;
+}
+
 input,select,button{
   width:100%;
   border-radius:12px;
   font-size:16px;
   padding:14px;
 }
+
 input,select{
   background:#29292f;
   border:1px solid #414148;
   color:#fff;
 }
+
 button{
   border:0;
   background:#e82127;
@@ -51,6 +76,7 @@ button{
   margin-top:12px;
   cursor:pointer;
 }
+
 .secondary{background:#303037}
 .row{display:flex;gap:12px}
 .row>div{flex:1;min-width:0}
@@ -61,7 +87,13 @@ button{
 small{color:#aaa}
 svg{width:100%;display:block}
 #vin{text-transform:uppercase}
-#status{font-size:13px;color:#ccc;margin-top:10px}
+
+#status{
+  font-size:13px;
+  color:#ccc;
+  margin-top:10px;
+}
+
 .record{
   background:#29292f;
   padding:14px;
@@ -70,10 +102,61 @@ svg{width:100%;display:block}
   line-height:1.6;
   overflow-wrap:anywhere;
 }
+
+.vin-details{
+  background:#232327;
+  border:1px solid #39393e;
+  border-radius:14px;
+  padding:14px;
+  margin-top:16px;
+}
+
+.vin-title{
+  text-align:center;
+  color:#e82127;
+  font-size:19px;
+  font-weight:bold;
+  padding:8px 0 15px;
+}
+
+.vin-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid #36363b;
+  font-size:14px;
+}
+
+.vin-row:last-child{border-bottom:0}
+.vin-row span{color:#aaa}
+.vin-row strong{text-align:right}
 .hidden{display:none}
-footer{text-align:center;color:#777;font-size:12px}
+
+footer{
+  text-align:center;
+  color:#888;
+  font-size:12px;
+  line-height:1.8;
+  padding:10px 0;
+}
+
+.author{
+  color:#b5b5bc;
+  font-size:15px;
+  font-weight:600;
+  margin-top:8px;
+}
+
+.version{
+  color:#666;
+  font-size:11px;
+  margin-top:6px;
+}
 </style>
 </head>
+
 <body>
 <main>
 
@@ -81,28 +164,46 @@ footer{text-align:center;color:#777;font-size:12px}
 <h2>ЗДРАВЕ НА БАТЕРИЯТА</h2>
 
 <div class="panel">
+
 <label>VIN номер</label>
-<input id="vin" maxlength="17"
+
+<input id="vin"
+maxlength="17"
 placeholder="17 символа"
 autocapitalize="characters"
-autocomplete="off" spellcheck="false">
+autocomplete="off"
+spellcheck="false">
 
-<button class="secondary" onclick="document.getElementById('camera').click()">
+<button class="secondary"
+onclick="document.getElementById('camera').click()">
 📷 Снимай VIN
 </button>
 
-<button class="secondary" onclick="document.getElementById('gallery').click()">
+<button class="secondary"
+onclick="document.getElementById('gallery').click()">
 🖼 Избери снимка
 </button>
 
-<input type="file" id="camera" accept="image/*"
-capture="environment" class="hidden">
-<input type="file" id="gallery" accept="image/*"
+<input type="file"
+id="camera"
+accept="image/*"
+capture="environment"
+class="hidden">
+
+<input type="file"
+id="gallery"
+accept="image/*"
 class="hidden">
 
 <div id="status" role="status"></div>
 
+<div id="vinDetails"
+class="vin-details hidden"
+aria-live="polite">
+</div>
+
 <label>Модел</label>
+
 <select id="model">
 <option value="">Избери модел</option>
 <option>Model S</option>
@@ -111,86 +212,158 @@ class="hidden">
 <option>Model Y</option>
 <option>Cybertruck</option>
 <option>Roadster</option>
+<option>Semi</option>
 </select>
 
 <div class="row">
+
 <div>
 <label>Моделна година</label>
-<input id="year" type="number" placeholder="2022">
+<input id="year"
+type="number"
+placeholder="2022">
 </div>
+
 <div>
 <label>Пробег (км)</label>
-<input id="km" type="number" min="0" placeholder="85000">
+<input id="km"
+type="number"
+min="0"
+placeholder="85000">
 </div>
+
 </div>
 </div>
 
 <div class="panel">
+
 <label>Капацитет като нова (kWh)</label>
-<input id="original" inputmode="decimal"
+
+<input id="original"
+inputmode="decimal"
 placeholder="Full Pack When New">
 
 <label>Настоящ капацитет (kWh)</label>
-<input id="current" inputmode="decimal"
+
+<input id="current"
+inputmode="decimal"
 placeholder="Nominal Full Pack">
+
 </div>
 
 <div class="panel result">
+
 <svg viewBox="0 0 300 165">
-<path d="M40 145 A110 110 0 0 1 260 145"
-fill="none" stroke="#363638"
-stroke-width="14" stroke-linecap="round"/>
+
+<path
+d="M40 145 A110 110 0 0 1 260 145"
+fill="none"
+stroke="#363638"
+stroke-width="14"
+stroke-linecap="round"/>
+
 <path id="arc"
 d="M40 145 A110 110 0 0 1 260 145"
-fill="none" stroke="#32d583"
-stroke-width="14" stroke-linecap="round"
-pathLength="100" stroke-dasharray="0 100"/>
-<text id="soh" x="150" y="112"
-fill="#32d583" font-size="40"
-font-weight="bold" text-anchor="middle">—</text>
-<text x="150" y="137" fill="#aaa"
-font-size="12" text-anchor="middle">
+fill="none"
+stroke="#32d583"
+stroke-width="14"
+stroke-linecap="round"
+pathLength="100"
+stroke-dasharray="0 100"/>
+
+<text id="soh"
+x="150"
+y="112"
+fill="#32d583"
+font-size="40"
+font-weight="bold"
+text-anchor="middle">—</text>
+
+<text x="150"
+y="137"
+fill="#aaa"
+font-size="12"
+text-anchor="middle">
 ЗДРАВЕ НА БАТЕРИЯТА
 </text>
+
 </svg>
 
 <div class="row">
+
 <div>
 <small>Деградация</small>
 <div id="deg" class="value red">—</div>
 </div>
+
 <div>
 <small>Загубен капацитет</small>
 <div id="lost" class="value">—</div>
 </div>
+
 </div>
 
-<p id="warning" style="color:#ffb74d;font-size:13px"></p>
+<p id="warning"
+style="color:#ffb74d;font-size:13px">
+</p>
 
-<button onclick="saveRecord()">💾 Запази измерването</button>
-<button class="secondary" onclick="resetForm()">Ново измерване</button>
+<button onclick="saveRecord()">
+💾 Запази измерването
+</button>
+
+<button class="secondary"
+onclick="resetForm()">
+Ново измерване
+</button>
+
 </div>
 
 <div class="panel">
-<button class="secondary" onclick="toggleHistory()">
+
+<button class="secondary"
+onclick="toggleHistory()">
 📋 История на измерванията
 </button>
 
 <div id="historyPanel" class="hidden">
+
 <label>Търсене по VIN</label>
-<input id="search" placeholder="Въведи VIN">
+
+<input id="search"
+placeholder="Въведи VIN">
+
 <div id="records"></div>
-<button onclick="exportCSV()">Експорт в CSV</button>
+
+<button onclick="exportCSV()">
+Експорт в CSV
+</button>
+
 </div>
 </div>
 
-<footer>Tesla SOH • Диагностика на батерията</footer>
+<footer>
+Tesla SOH • Диагностика на батерията
+<div class="author">От Николай Иванов</div>
+<div class="version">Версия 2.0</div>
+</footer>
+
 </main>
 
 <script>
+
 const $ = id => document.getElementById(id);
+
 const key = 'tesla_soh_records_v1';
+
 const vinPattern = /^[A-HJ-NPR-Z0-9]{17}$/;
+
+const prefixes = [
+  '5YJ','7SA','LRW','XP7','7G2','SFZ'
+];
+
+const unknown = 'Неопределено';
+
+let vehicleData = null;
 
 function num(id){
   const v=$(id).value.trim().replace(',','.');
@@ -198,35 +371,53 @@ function num(id){
 }
 
 function fmt(n,d=2){
-  return n.toFixed(d).replace('.',',');
+  return Number(n).toFixed(d).replace('.',',');
 }
 
 function calculate(){
+
   const a=num('original');
   const b=num('current');
 
-  if(!Number.isFinite(a)||!Number.isFinite(b)||a<=0||b<0){
+  if(!Number.isFinite(a)||
+     !Number.isFinite(b)||
+     a<=0||b<0){
+
     $('soh').textContent='—';
     $('deg').textContent='—';
     $('lost').textContent='—';
-    $('arc').setAttribute('stroke-dasharray','0 100');
+
+    $('arc').setAttribute(
+      'stroke-dasharray','0 100'
+    );
+
     $('warning').textContent='';
+
     return null;
   }
 
   const soh=b/a*100;
   const deg=100-soh;
   const lost=a-b;
+
   const color=soh>=90?'#32d583':
-              soh>=80?'#ffb74d':'#ff5252';
+              soh>=80?'#ffb74d':
+              '#ff5252';
 
   $('soh').textContent=fmt(soh)+'%';
+
   $('soh').setAttribute('fill',color);
+
   $('deg').textContent=fmt(deg)+'%';
+
   $('lost').textContent=fmt(lost)+' kWh';
+
   $('arc').setAttribute('stroke',color);
-  $('arc').setAttribute('stroke-dasharray',
-    Math.max(0,Math.min(100,soh))+' 100');
+
+  $('arc').setAttribute(
+    'stroke-dasharray',
+    Math.max(0,Math.min(100,soh))+' 100'
+  );
 
   $('warning').textContent=b>a?
   'Провери стойностите: текущият капацитет е по-висок от първоначалния.':'';
@@ -234,16 +425,232 @@ function calculate(){
   return {a,b,soh,deg,lost};
 }
 
-$('original').addEventListener('input',calculate);
-$('current').addEventListener('input',calculate);
+$('original').addEventListener(
+  'input',calculate
+);
+
+$('current').addEventListener(
+  'input',calculate
+);
+
+/* VIN ДЕКОДЕР */
+
+function getVINYear(code){
+
+  const years=
+    'ABCDEFGHJKLMNPRSTVWXY123456789';
+
+  const i=years.indexOf(code);
+
+  if(i<0)return null;
+
+  let year=2010+i;
+
+  if(year>new Date().getFullYear()+1){
+    year-=30;
+  }
+
+  return year>=2008?year:null;
+}
+
+function checkVIN(vin){
+
+  const letters={
+    A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,
+    J:1,K:2,L:3,M:4,N:5,P:7,R:9,
+    S:2,T:3,U:4,V:5,W:6,X:7,Y:8,Z:9
+  };
+
+  const weights=[
+    8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2
+  ];
+
+  let sum=0;
+
+  for(let i=0;i<17;i++){
+
+    const ch=vin[i];
+
+    const value=/[0-9]/.test(ch)?
+      Number(ch):letters[ch];
+
+    sum+=value*weights[i];
+  }
+
+  const remainder=sum%11;
+
+  const expected=remainder===10?
+    'X':String(remainder);
+
+  return vin[8]===expected;
+}
+
+function getDriveData(model,year,wmi,code){
+
+  let motors=0;
+  let version=unknown;
+
+  if(year>=2022&&year<=2024){
+
+    if(
+      ['Model S','Model X'].includes(model)&&
+      ['5YJ','7SA'].includes(wmi)
+    ){
+
+      if(code==='5'){
+        motors=2;
+      }
+
+      if(code==='6'){
+        motors=3;
+        version='Plaid';
+      }
+    }
+
+    if(model==='Model 3'&&wmi==='5YJ'){
+
+      if(code==='A')motors=1;
+      if(code==='B')motors=2;
+
+      if(code==='C'){
+        motors=2;
+        version='Performance';
+      }
+    }
+
+    if(
+      model==='Model Y'&&
+      ['5YJ','7SA'].includes(wmi)
+    ){
+
+      if(code==='D')motors=1;
+      if(code==='E')motors=2;
+
+      if(code==='F'){
+        motors=2;
+        version='Performance';
+      }
+    }
+  }
+
+  return {
+    version,
+    motors:motors||unknown,
+    drive:motors===1?'RWD':
+          motors>=2?'AWD':unknown
+  };
+}
+
+function getSteering(model,code){
+
+  const steering={
+
+    'Model S':{
+      A:'Ляв',
+      B:'Десен'
+    },
+
+    'Model X':{
+      C:'Ляв',
+      D:'Десен'
+    },
+
+    'Model 3':{
+      E:'Ляв',
+      F:'Десен'
+    },
+
+    'Model Y':{
+      G:'Ляв',
+      H:'Десен'
+    }
+  };
+
+  return steering[model]?.[code]||unknown;
+}
+
+function getPlant(wmi,code){
+
+  if(wmi==='LRW'&&code==='C'){
+    return 'Shanghai, Китай';
+  }
+
+  if(wmi==='XP7'&&code==='B'){
+    return 'Berlin, Германия';
+  }
+
+  if(['5YJ','7SA','7G2'].includes(wmi)){
+
+    if(code==='F'){
+      return 'Fremont, САЩ';
+    }
+
+    if(code==='A'){
+      return 'Austin, САЩ';
+    }
+  }
+
+  return unknown;
+}
+
+function getManufacturer(wmi){
+
+  const manufacturers={
+
+    '5YJ':'Tesla, САЩ',
+    '7SA':'Tesla, САЩ',
+    '7G2':'Tesla, САЩ',
+    'LRW':'Tesla, Китай',
+    'XP7':'Tesla, Германия',
+    'SFZ':'Tesla Roadster'
+  };
+
+  return manufacturers[wmi]||unknown;
+}
+
+function addVINRow(container,label,value){
+
+  const row=document.createElement('div');
+  row.className='vin-row';
+
+  const left=document.createElement('span');
+  left.textContent=label;
+
+  const right=document.createElement('strong');
+  right.textContent=value;
+
+  row.appendChild(left);
+  row.appendChild(right);
+
+  container.appendChild(row);
+}
 
 function decodeVIN(){
-  const vin=$('vin').value.toUpperCase().replace(/\s/g,'');
+
+  const vin=$('vin').value
+    .toUpperCase()
+    .replace(/\s/g,'');
+
   $('vin').value=vin;
+
+  const panel=$('vinDetails');
+
+  panel.replaceChildren();
+  panel.classList.add('hidden');
+
+  vehicleData=null;
+
   if(!vinPattern.test(vin))return;
 
-  const prefixes=['5YJ','7SA','LRW','XP7','7G2'];
-  if(!prefixes.includes(vin.slice(0,3)))return;
+  const wmi=vin.slice(0,3);
+
+  if(!prefixes.includes(wmi)){
+
+    $('status').textContent=
+      'Непознат производител по VIN.';
+
+    return;
+  }
 
   const models={
     S:'Model S',
@@ -253,212 +660,494 @@ function decodeVIN(){
     C:'Cybertruck'
   };
 
-  if(models[vin[3]])$('model').value=models[vin[3]];
+  let model=models[vin[3]]||unknown;
 
-  const years='ABCDEFGHJKLMNPRSTVWXY123456789';
-  const i=years.indexOf(vin[9]);
-  if(i>=0){
-    const y=2010+i;
-    if(y<=new Date().getFullYear()+1)$('year').value=y;
+  if(wmi==='SFZ'){
+    model='Roadster';
   }
+
+  const year=getVINYear(vin[9]);
+
+  const driveData=getDriveData(
+    model,year,wmi,vin[7]
+  );
+
+  const plant=getPlant(wmi,vin[10]);
+
+  const steering=getSteering(
+    model,vin[4]
+  );
+
+  const manufacturer=getManufacturer(wmi);
+
+  const serial=vin.slice(11);
+
+  const validCheck=checkVIN(vin);
+
+  if(model!==unknown){
+    $('model').value=model;
+  }else{
+    $('model').value='';
+  }
+
+  $('year').value=year||'';
+
+  vehicleData={
+
+    manufacturer,
+    model,
+    year,
+    version:driveData.version,
+    drive:driveData.drive,
+    motors:driveData.motors,
+    plant,
+    steering,
+    serial,
+    validCheck
+
+  };
+
+  const title=document.createElement('div');
+
+  title.className='vin-title';
+
+  title.textContent=(
+    'TESLA '+model+
+    (
+      driveData.version!==unknown?
+      ' '+driveData.version:''
+    )
+  ).toUpperCase();
+
+  panel.appendChild(title);
+
+  addVINRow(panel,'Производител',manufacturer);
+
+  addVINRow(panel,'Модел',model);
+
+  addVINRow(panel,'Версия',driveData.version);
+
+  addVINRow(panel,'Моделна година',year||unknown);
+
+  addVINRow(panel,'Задвижване',driveData.drive);
+
+  addVINRow(panel,'Електромотори',driveData.motors);
+
+  addVINRow(panel,'Завод',plant);
+
+  addVINRow(panel,'Волан',steering);
+
+  addVINRow(panel,'Сериен номер',serial);
+
+  panel.classList.remove('hidden');
+
+  $('status').textContent=validCheck?
+    '✓ Контролният символ съвпада.':
+    '⚠ Контролният символ не съвпада. Провери VIN. При някои пазари правилата се различават.';
+
+  $('status').style.color=validCheck?
+    '#32d583':'#ffb74d';
 }
 
-$('vin').addEventListener('input',decodeVIN);
+$('vin').addEventListener('input',()=>{
+
+  $('status').textContent='';
+
+  decodeVIN();
+});
+
+/* СКАНИРАНЕ НА VIN ОТ СНИМКА */
 
 let busy=false;
 
 async function scanVIN(file){
+
   if(!file||busy)return;
+
   busy=true;
-  $('status').textContent='Разпознаване на VIN...';
+
+  $('status').style.color='#ccc';
+
+  $('status').textContent=
+    'Разпознаване на VIN...';
 
   let worker;
+
   try{
+
     if(!window.Tesseract){
+
       await new Promise((resolve,reject)=>{
+
         const s=document.createElement('script');
-        s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+
+        s.src=
+          'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+
         s.onload=resolve;
         s.onerror=reject;
+
         document.head.appendChild(s);
       });
     }
 
-    worker=await Tesseract.createWorker('eng',1,{
+    worker=await Tesseract.createWorker(
+      'eng',1,{
+
       logger:m=>{
+
         if(m.status==='recognizing text'){
+
           $('status').textContent=
-          'Разпознаване: '+Math.round(m.progress*100)+'%';
+            'Разпознаване: '+
+            Math.round(m.progress*100)+'%';
         }
       }
     });
 
     await worker.setParameters({
+
       tessedit_char_whitelist:
       'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
     });
 
     const result=await worker.recognize(file);
+
     const raw=result.data.text.toUpperCase();
+
     const compact=raw.replace(/[^A-Z0-9]/g,'');
+
     const matches=compact.match(
-      /(?:5YJ|7SA|LRW|XP7|7G2)[A-HJ-NPR-Z0-9]{14}/g
+      /(?:5YJ|7SA|LRW|XP7|7G2|SFZ)[A-HJ-NPR-Z0-9]{14}/g
     )||[];
 
-    const vin=matches[0]||
-      raw.match(/\b[A-HJ-NPR-Z0-9]{17}\b/)?.[0];
+    const vin=matches.find(checkVIN)||
+      matches[0]||
+      raw.match(
+        /\b[A-HJ-NPR-Z0-9]{17}\b/
+      )?.[0];
 
     if(vin){
+
       $('vin').value=vin;
+
       decodeVIN();
-      $('status').textContent=
-      'VIN е разпознат. Провери всички 17 символа.';
+
+      $('status').textContent+=
+        ' VIN е разпознат от снимката. Провери всички 17 символа.';
+
     }else{
+
       $('status').textContent=
-      'VIN не е намерен. Снимай отново или го въведи ръчно.';
+        'VIN не е намерен. Снимай отново или го въведи ръчно.';
     }
+
   }catch(e){
+
     $('status').textContent=
-    'Грешка при сканирането. Провери интернет връзката или въведи VIN ръчно.';
+      'Грешка при сканирането. Провери интернет връзката или въведи VIN ръчно.';
+
   }finally{
-    if(worker)await worker.terminate().catch(()=>{});
+
+    if(worker){
+      await worker.terminate().catch(()=>{});
+    }
+
     busy=false;
+
     $('camera').value='';
     $('gallery').value='';
   }
 }
 
-$('camera').onchange=e=>scanVIN(e.target.files[0]);
-$('gallery').onchange=e=>scanVIN(e.target.files[0]);
+$('camera').onchange=e=>
+  scanVIN(e.target.files[0]);
+
+$('gallery').onchange=e=>
+  scanVIN(e.target.files[0]);
+
+/* ИСТОРИЯ НА ИЗМЕРВАНИЯТА */
 
 function getRecords(){
-  try{return JSON.parse(localStorage.getItem(key)||'[]')}
-  catch{return []}
+
+  try{
+    return JSON.parse(
+      localStorage.getItem(key)||'[]'
+    );
+  }catch{
+    return [];
+  }
 }
 
 function saveRecord(){
+
   const r=calculate();
+
   if(!r){
+
     alert('Въведи двата капацитета.');
+
     return;
   }
 
-  const vin=$('vin').value.trim().toUpperCase();
+  const vin=$('vin').value
+    .trim().toUpperCase();
+
   if(!vinPattern.test(vin)){
+
     alert('Въведи валиден VIN от 17 символа.');
+
     return;
   }
 
-  if(r.b>r.a&&!confirm('Потвърждаваш ли въведените капацитети?'))return;
+  if(!checkVIN(vin)){
+
+    if(!confirm(
+      'Контролният символ не съвпада. Да запазя ли измерването?'
+    ))return;
+  }
+
+  if(r.b>r.a&&!confirm(
+    'Потвърждаваш ли въведените капацитети?'
+  ))return;
 
   const records=getRecords();
+
   records.unshift({
+
     date:new Date().toISOString(),
+
     vin,
+
     model:$('model').value,
+
     year:$('year').value,
+
     km:$('km').value,
+
+    vehicle:vehicleData,
+
     ...r
   });
 
   try{
-    localStorage.setItem(key,JSON.stringify(records));
+
+    localStorage.setItem(
+      key,JSON.stringify(records)
+    );
+
     renderHistory();
+
     alert('Измерването е запазено!');
+
   }catch{
-    alert('Неуспешно запазване. Провери свободното място.');
+
+    alert(
+      'Неуспешно запазване. Провери свободното място.'
+    );
   }
 }
 
 function resetForm(){
-  ['vin','year','km','original','current','model'].forEach(
-    id=>$(id).value=''
-  );
+
+  [
+    'vin','year','km',
+    'original','current','model'
+  ].forEach(id=>$(id).value='');
+
   $('status').textContent='';
+
+  $('vinDetails').replaceChildren();
+
+  $('vinDetails').classList.add('hidden');
+
+  vehicleData=null;
+
   calculate();
+
   window.scrollTo(0,0);
 }
 
 function toggleHistory(){
-  $('historyPanel').classList.toggle('hidden');
+
+  $('historyPanel').classList.toggle(
+    'hidden'
+  );
+
   renderHistory();
 }
 
 function renderHistory(){
+
   const search=$('search').value.toUpperCase();
-  const records=getRecords().filter(r=>r.vin.includes(search));
+
+  const records=getRecords().filter(
+    r=>r.vin.includes(search)
+  );
+
   $('records').replaceChildren();
 
   if(!records.length){
-    $('records').textContent='Няма измервания.';
+
+    $('records').textContent=
+      'Няма измервания.';
+
     return;
   }
 
   records.forEach(r=>{
+
     const div=document.createElement('div');
+
     div.className='record';
+
     const lines=[
+
       new Date(r.date).toLocaleString('bg-BG'),
+
       r.model+' • '+r.year,
+
       'VIN: '+r.vin,
-      'Пробег: '+r.km+' км',
-      'Капацитет: '+fmt(r.a)+' / '+fmt(r.b)+' kWh',
-      'SOH: '+fmt(r.soh)+'%',
-      'Деградация: '+fmt(r.deg)+'%'
+
+      'Пробег: '+r.km+' км'
     ];
+
+    if(r.vehicle){
+
+      if(r.vehicle.version!==unknown){
+        lines.push(
+          'Версия: '+r.vehicle.version
+        );
+      }
+
+      lines.push(
+        'Задвижване: '+r.vehicle.drive,
+        'Електромотори: '+r.vehicle.motors,
+        'Завод: '+r.vehicle.plant,
+        'Волан: '+r.vehicle.steering
+      );
+    }
+
+    lines.push(
+
+      'Капацитет: '+fmt(r.a)+
+      ' / '+fmt(r.b)+' kWh',
+
+      'SOH: '+fmt(r.soh)+'%',
+
+      'Деградация: '+fmt(r.deg)+'%',
+
+      'Загубен капацитет: '+fmt(r.lost)+' kWh'
+    );
+
     lines.forEach(line=>{
+
       const p=document.createElement('div');
+
       p.textContent=line;
+
       div.appendChild(p);
     });
+
     $('records').appendChild(div);
   });
 }
 
-$('search').addEventListener('input',renderHistory);
+$('search').addEventListener(
+  'input',renderHistory
+);
+
+/* CSV ЕКСПОРТ */
 
 function exportCSV(){
-  const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const rows=[
-    ['Дата','VIN','Модел','Година','Пробег',
-    'Нов капацитет','Текущ капацитет',
-    'SOH %','Деградация %','Загуба kWh']
-  ];
+
+  const quote=v=>
+    '"'+String(v??'').replace(/"/g,'""')+'"';
+
+  const rows=[[
+
+    'Дата',
+    'VIN',
+    'Модел',
+    'Година',
+    'Пробег',
+    'Нов капацитет',
+    'Текущ капацитет',
+    'SOH %',
+    'Деградация %',
+    'Загуба kWh',
+    'Версия',
+    'Задвижване',
+    'Електромотори',
+    'Завод',
+    'Волан',
+    'Сериен номер'
+  ]];
 
   getRecords().forEach(r=>rows.push([
+
     new Date(r.date).toLocaleString('bg-BG'),
-    r.vin,r.model,r.year,r.km,
-    fmt(r.a),fmt(r.b),fmt(r.soh),
-    fmt(r.deg),fmt(r.lost)
+
+    r.vin,
+    r.model,
+    r.year,
+    r.km,
+
+    fmt(r.a),
+    fmt(r.b),
+    fmt(r.soh),
+    fmt(r.deg),
+    fmt(r.lost),
+
+    r.vehicle?.version||'',
+    r.vehicle?.drive||'',
+    r.vehicle?.motors||'',
+    r.vehicle?.plant||'',
+    r.vehicle?.steering||'',
+    r.vehicle?.serial||''
   ]));
 
   const csv='\uFEFF'+rows.map(
+
     row=>row.map(quote).join(';')
+
   ).join('\r\n');
 
   const blob=new Blob([csv],{
+
     type:'text/csv;charset=utf-8'
   });
 
   const url=URL.createObjectURL(blob);
+
   const a=document.createElement('a');
+
   a.href=url;
+
   a.download='Tesla_SOH.csv';
+
   document.body.appendChild(a);
+
   a.click();
+
   a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+  setTimeout(
+    ()=>URL.revokeObjectURL(url),1000
+  );
 }
 
+/* РАБОТА КАТО ПРИЛОЖЕНИЕ */
+
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+  navigator.serviceWorker.register(
+    './sw.js'
+  ).catch(()=>{});
 }
 
 calculate();
+
 </script>
-<div style="text-align:center;color:#999;font-size:14px;padding:15px 0;">
- От Николай Иванов
-</div>
 </body>
 </html>
-
