@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#111114">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Tesla SOH 2.0</title>
+<title>Tesla SOH 2.1</title>
 
 <style>
 *{box-sizing:border-box}
@@ -92,6 +92,7 @@ svg{width:100%;display:block}
   font-size:13px;
   color:#ccc;
   margin-top:10px;
+  line-height:1.5;
 }
 
 .record{
@@ -176,7 +177,7 @@ spellcheck="false">
 
 <button class="secondary"
 onclick="document.getElementById('camera').click()">
-📷 Снимай VIN
+📷 Снимай VIN и пробег
 </button>
 
 <button class="secondary"
@@ -344,7 +345,7 @@ placeholder="Въведи VIN">
 <footer>
 Tesla SOH • Диагностика на батерията
 <div class="author">От Николай Иванов</div>
-<div class="version">Версия 2.0</div>
+<div class="version">Версия 2.1</div>
 </footer>
 
 </main>
@@ -373,6 +374,8 @@ function num(id){
 function fmt(n,d=2){
   return Number(n).toFixed(d).replace('.',',');
 }
+
+/* КАЛКУЛАТОР НА БАТЕРИЯТА */
 
 function calculate(){
 
@@ -756,7 +759,36 @@ $('vin').addEventListener('input',()=>{
   decodeVIN();
 });
 
-/* СКАНИРАНЕ НА VIN ОТ СНИМКА */
+/* РАЗПОЗНАВАНЕ НА ПРОБЕГА */
+
+function readMileage(raw){
+
+  const matches=[...raw.matchAll(
+    /(?:^|[\s:])(\d{1,3}(?:[ ,.\u00a0]\d{3})+|\d{1,7})\s*(km|mi|miles)\b(?!\s*\/)/gi
+  )];
+
+  const values=matches.map(m=>{
+
+    const value=Number(
+      m[1].replace(/[ ,.\u00a0]/g,'')
+    );
+
+    const unit=m[2].toLowerCase();
+
+    return Math.round(
+      value*(unit==='km'?1:1.609344)
+    );
+
+  }).filter(n=>
+    Number.isFinite(n)&&
+    n>=0&&n<=2000000
+  );
+
+  return new Set(values).size===1
+    ?values[0]:null;
+}
+
+/* СКАНИРАНЕ НА VIN И ПРОБЕГ */
 
 let busy=false;
 
@@ -769,7 +801,7 @@ async function scanVIN(file){
   $('status').style.color='#ccc';
 
   $('status').textContent=
-    'Разпознаване на VIN...';
+    'Разпознаване на VIN и пробег...';
 
   let worker;
 
@@ -805,15 +837,11 @@ async function scanVIN(file){
       }
     });
 
-    await worker.setParameters({
-
-      tessedit_char_whitelist:
-      'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
-    });
-
     const result=await worker.recognize(file);
 
     const raw=result.data.text.toUpperCase();
+
+    const mileage=readMileage(raw);
 
     const compact=raw.replace(/[^A-Z0-9]/g,'');
 
@@ -838,18 +866,38 @@ async function scanVIN(file){
 
     }else{
 
+      $('status').style.color='#ffb74d';
+
       $('status').textContent=
         'VIN не е намерен. Снимай отново или го въведи ръчно.';
     }
 
+    if(mileage!==null){
+
+      $('km').value=mileage;
+
+      $('status').textContent+=
+        ' Пробег: '+
+        mileage.toLocaleString('bg-BG')+
+        ' км. Провери стойността.';
+
+    }else{
+
+      $('status').textContent+=
+        ' Пробегът не е разпознат еднозначно. Въведи го ръчно.';
+    }
+
   }catch(e){
 
+    $('status').style.color='#ff5252';
+
     $('status').textContent=
-      'Грешка при сканирането. Провери интернет връзката или въведи VIN ръчно.';
+      'Грешка при сканирането. Провери интернет връзката или въведи данните ръчно.';
 
   }finally{
 
     if(worker){
+
       await worker.terminate().catch(()=>{});
     }
 
@@ -871,10 +919,13 @@ $('gallery').onchange=e=>
 function getRecords(){
 
   try{
+
     return JSON.parse(
       localStorage.getItem(key)||'[]'
     );
+
   }catch{
+
     return [];
   }
 }
@@ -1015,6 +1066,7 @@ function renderHistory(){
     if(r.vehicle){
 
       if(r.vehicle.version!==unknown){
+
         lines.push(
           'Версия: '+r.vehicle.version
         );
